@@ -7,6 +7,7 @@
 - 사람이 직접 확인해 넣은 기사(src=manual)는 건드리지 않는다.
 """
 import datetime as dt
+import difflib
 import email.utils
 import json
 import os
@@ -43,12 +44,51 @@ NAME_RULES = {
     "머니S": "a", "더벨": "a", "the300": "a", "theL": "a", "유니콘팩토리": "a", "티타임즈": "a", "대학경제": "a",
     "MTN": "a", "머니투데이방송": "a", "뉴스1": "a", "뉴시스": "a", "스타뉴스": "a", "OSEN": "a", "ize": "a", "PADO": "a",
 }
-NEG = re.compile(r"비판|논란|우려|지적|미달|부실|실효성|반쪽|저조|졸속|혈세|퍼주기|특혜|불공정|구멍|외면|의문|재탕|보여주기|허점|역부족|헛돈|낭비|빨간불|도마")
-POS = re.compile(r"호평|호응|인기|경쟁률|취업 성공|만족|결실|우수|수상|디딤돌|발판|희망|성과 ?(거둬|냈|톡톡)|몰렸|북적")
+NEG = re.compile(r"비판|논란|우려|지적|미달|부실|실효성|반쪽|저조|졸속|혈세|퍼주기|특혜|불공정|구멍|외면|의문|재탕|보여주기|허점|역부족|헛돈|낭비|빨간불|도마|절반도|못 채워|채용 ?의무 없|채용 없|깜깜이|사각지대|질타")
+POS = re.compile(r"호평|호응|인기|경쟁률|취업 성공|만족도|결실|디딤돌|배출 성과|성과 ?(거둬|냈|톡톡)|몰렸|북적")
+REBUTTAL = re.compile(r"^\((설명|해명|반박)\)|설명자료|사실은 이렇습니다")
+# 기사가 아닌 출처(블로그, 관공서 게시판, 기업 홈페이지 등)
+SKIP_NAMES = re.compile(r"Naver Blog|네이버 블로그|블로그|구청|시청|군청|Hyundai Motor|현대자동차그룹$|YouTube|유튜브|브런치|티스토리")
+SKIP_TITLES = re.compile(r"네이버 블로그$|공지사항$")
 
 
 def norm(title):
+    title = re.sub(r"^(\s*\[[^\]]{1,12}\])+", "", title)  # [단독] 같은 머리말은 빼고 비교
     return re.sub(r"[^0-9A-Za-z가-힣]", "", title).lower()
+
+
+def is_junk(title, name):
+    return title.strip() == name.strip() or bool(SKIP_NAMES.search(name)) or bool(SKIP_TITLES.search(title))
+
+
+def same_article(a, b):
+    """같은 매체가 하루 안팎에 낸, 제목이 거의 같은 기사인지."""
+    if a["m"] != b["m"] or abs((dt.date.fromisoformat(a["d"]) - dt.date.fromisoformat(b["d"])).days) > 1:
+        return False
+    x, y = norm(a["t"]), norm(b["t"])
+    if min(len(x), len(y)) >= 8 and (x.startswith(y) or y.startswith(x)):
+        return True
+    return difflib.SequenceMatcher(None, x, y).ratio() >= 0.85
+
+
+def tidy(data):
+    """규칙이 바뀌었을 때 자동 수집분을 다시 정리한다. 직접 확인한 기사는 그대로 둔다."""
+    manual = [i for i in data["items"] if i.get("src") != "auto"]
+    kept = []
+    for i in data["items"]:
+        if i.get("src") != "auto":
+            kept.append(i)
+            continue
+        if is_junk(i["t"], i["m"]):
+            continue
+        if i["g"] != "o" and any(same_article(i, m) for m in manual):
+            continue
+        if i.get("n") == AUTO_NOTE:
+            i["s"] = classify_tone(i["t"])
+        kept.append(i)
+    removed = len(data["items"]) - len(kept)
+    data["items"] = kept
+    return removed
 
 
 def classify_group(name, url):
@@ -60,6 +100,8 @@ def classify_group(name, url):
 
 
 def classify_tone(title):
+    if REBUTTAL.search(title):
+        return "중립"
     if NEG.search(title):
         return "부정"
     if POS.search(title):
@@ -117,7 +159,9 @@ def windows(first, last, step):
 
 
 def collect(data, today, backfill, fetch=fetch_rss):
-    items = data.setdefault("items", [])
+    data.setdefault("items", [])
+    tidy(data)
+    items = data["items"]
     seen = {key_of(i) for i in items}
     has_auto = any(i.get("src") == "auto" for i in items)
     if backfill or not has_auto:
@@ -130,11 +174,13 @@ def collect(data, today, backfill, fetch=fetch_rss):
             for row in parse_rss(fetch(q, after, before)):
                 if row["day"] < START or row["day"] > today:
                     continue
+                if is_junk(row["title"], row["name"]):
+                    continue
                 grp, media = classify_group(row["name"], row["src_url"])
                 item = {"d": row["day"].isoformat(), "g": grp, "m": media, "t": row["title"], "r": "미확인",
                         "s": classify_tone(row["title"]), "u": row["link"], "n": AUTO_NOTE, "src": "auto"}
                 k = key_of(item)
-                if k in seen:
+                if k in seen or (grp != "o" and any(same_article(item, x) for x in items if x["g"] == grp)):
                     continue
                 seen.add(k)
                 items.append(item)
@@ -162,6 +208,10 @@ def main():
     with open(PATH, encoding="utf-8") as f:
         data = json.load(f)
     today = dt.datetime.now(KST).date()
+    if "--tidy-only" in sys.argv:
+        print(f"정리로 뺀 기사 {tidy(data)}건")
+        save(data)
+        return
     added = collect(data, today, "--backfill" in sys.argv)
     save(data)
     print(f"새 기사 {added}건, 전체 {len(data['items'])}건")
