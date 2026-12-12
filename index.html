@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-뉴딜 아카데미 지역·분야·기업 배정 현황</title>
+<meta name="claude:search" content="K-뉴딜 아카데미 50개 참여기업의 과정 185개, 회차 279개, 정원 9,012명을 지역, 분야, 기업 규모별로 살펴보는 인터랙티브 통계 페이지입니다. 전국 지도에서 시도에 마우스를 올리면 시군구별 개설 현황이 나타나고, 분야·규모·기업 필터에 따라 지도와 차트, 표가 함께 바뀝니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css"></head><body><div class="wrap">
+<header><div class="eb">고용24 과정 정보 · 2026-12-11 수집 · 분야 구분: 2027년 K-뉴딜 아카데미 참여기업 사업설명회 자료</div>
+<h1>K-뉴딜 아카데미 지역·분야·기업 배정 현황</h1>
+<p>고용24에 등록된 50개 참여기업의 과정을 지역, 분야, 기업 규모별로 나눠 봅니다. 지도의 시도에 마우스를 올리면 시군구 단위 현황이 나타나고, 누르면 그 지역으로 고정됩니다. 필터를 고르면 지도와 차트, 표가 함께 바뀝니다.</p></header>
+<section class="ctrl" aria-label="필터">
+<div class="crow"><span class="lb">보기</span><div id="fm" class="crow"></div></div>
+<div class="crow"><span class="lb">지역</span><div id="fr" class="crow"></div></div>
+<div class="crow"><span class="lb">분야</span><div id="fs" class="crow"></div></div>
+<div class="crow"><span class="lb">규모</span><div id="fz" class="crow"></div><span class="act" id="act" style="margin-left:auto"></span><button type="button" class="chip" id="reset">필터 초기화</button></div>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="g2">
+<section class="card"><h2>전국 개설 지도</h2><p class="sub" id="mapsub"></p><div class="maptools" id="maptools"></div><div id="map"></div><div class="legend" id="maplegend"></div></section>
+<section class="card" id="panel"></section>
+</div>
+<div class="g2e">
+<section class="card"><h2>지역별 프로그램 수와 인원 배정</h2><p class="sub">막대는 위 '보기'에서 고른 기준입니다. 지역을 누르면 그 지역으로 고정되고, 전국을 누르면 전체로 돌아갑니다.</p><div id="regbars"></div><div id="cap" class="note"></div></section>
+<section class="card"><h2>지역별 기업 현황</h2><p class="sub">그 지역에 과정을 개설한 기업 수를 규모별로 쌓았습니다. 한 기업이 여러 지역에 과정을 열면 지역마다 셉니다.</p><div id="regco"></div><div class="legend" id="zleg"></div></section>
+</div>
+<div class="g2e">
+<section class="card"><h2>분야별 통계</h2><p class="sub">사업설명회 자료의 7개 분야 구분입니다. 분야를 누르면 그 분야만 봅니다.</p><div id="sect"></div></section>
+<section class="card"><h2>대기업·중견기업 분포와 비중</h2><p class="sub">아래 규모 구분은 이 페이지에서 붙인 것입니다. 기업별 표에서 바꿀 수 있습니다.</p><div id="size"></div></section>
+</div>
+<section class="card"><h2>지역별 분야 통계</h2><p class="sub" id="hmsub"></p><div id="heat"></div></section>
+<section class="card"><h2>운영지원센터 기준 전국 분포</h2><p class="sub" id="cmsub"></p><div class="mm" id="cmaps"></div><div class="legend" id="cmleg"></div></section>
+<div class="g2e">
+<section class="card"><h2>센터별 지역 프로그램 수와 교육생 정원</h2><p class="sub">위 표는 과정 수, 아래 표는 정원입니다. 칸에 마우스를 올리면 기업 이름이 나옵니다.</p><div id="cmx"></div></section>
+<section class="card"><h2>지역별 운영지원센터</h2><p class="sub">지역 정원을 맡은 센터별로 쌓았습니다. 지역을 누르면 그 지역으로 고정됩니다.</p><div id="creg"></div><div class="legend" id="cleg"></div></section>
+</div>
+<div class="g2e">
+<section class="card"><h2>센터별 연계 기업 수</h2><p class="sub">규모는 기업별 표의 분류를 따릅니다.</p><div id="cco"></div></section>
+<section class="card"><h2>센터 없이 운영하는 기업</h2><p class="sub">고용24에 훈련기관이 기업 자신으로 등록된 과정입니다.</p><div id="cself"></div></section>
+</div>
+<section class="card"><h2>기업별 인원 배정</h2><p class="sub">기업을 누르면 그 기업의 과정만 지도와 표에 남습니다. 규모 칸에서 분류를 바꾸면 규모 통계가 다시 계산됩니다.</p><div id="cobars"></div></section>
+<section class="card"><h2>프로그램별 지역 배정: 기업 × 시도</h2><p class="sub" id="mxsub"></p><div id="matrix"></div></section>
+<section class="card"><h2>과정 목록 <span id="lc" style="font-weight:400;color:var(--mut);font-size:14px"></span></h2><p class="sub">과정명을 누르면 고용24 상세 페이지가 열립니다. 열 제목을 누르면 정렬됩니다.</p>
+<div class="crow" style="margin-bottom:10px"><input id="q" type="search" placeholder="과정명, 기업, 훈련기관, 지역 검색" aria-label="과정 검색" style="flex:1;min-width:200px"></div><div id="list"></div></section>
+<footer><b>자료와 기준</b><ul>
+<li>과정·회차·정원·교육 장소는 2026-12-11에 고용24(work24.go.kr)의 K-뉴딜 아카데미 과정 상세 페이지에서 수집했습니다. 과정은 고용24의 과정 ID 기준 185개, 회차는 279개이며, 정원은 모든 회차의 모집인원을 더한 9,012명입니다.</li>
+<li>분야는 첨부한 「2027년 참여기업 사업설명회」 자료의 7개 구분을 따랐습니다. 자료에 이름이 없는 한국전력거래소는 소재·에너지·건설에, 한화오션엔지니어링은 조선·모빌리티·방산에 넣었습니다.</li>
+<li>기업 규모는 공식 자료가 아닙니다. 공시대상기업집단 소속 회사와 금융지주·은행은 대기업, 외국 본사의 한국 법인은 외국계, 한국전력거래소는 공공기관, 그 밖은 중견기업으로 나눴습니다. 2026년 지정 명단 전체를 대조하지는 못했으므로 기업별 표에서 고쳐 쓸 수 있게 했습니다.</li>
+<li>주소가 '전남광주통합특별시'로 적힌 과정은 구 단위면 광주, 시 단위면 전남으로 나눴습니다. 고용24에 주소가 없던 5개 과정은 따로 받은 교육장 주소를 넣었습니다.</li>
+<li>프로그램명의 지역과 고용24 주소가 달랐던 34개 과정은 실제 교육장 주소로 바꿔 지역을 다시 배정했습니다. 고용24 주소 칸에 본사나 합숙 연수원이 들어 있던 과정들이며, 교육장은 고용24의 훈련시설 표와 과정명, 웹 검색, 따로 받은 주소로 정했습니다. 과정 목록에 '주소 수정' 표시가 있습니다. 웅진씽크빅 대전 과정은 도로명주소를 몰라 대전 중구 중심에 표시했습니다.</li>
+<li>교육장 핀은 도로명주소를 OpenStreetMap(Nominatim)으로 찾은 좌표라 건물 단위로 정확하지 않을 수 있습니다. 번지를 찾지 못한 곳은 도로 위치나 시군구 중심에 표시했고, 핀에 마우스를 올리면 그 사실이 나옵니다.</li>
+<li>운영지원센터는 고용24 과정 상세 페이지의 '훈련기관'으로 구분했습니다. 훈련기관이 기업 자신(신세계아이앤씨, 현대홈쇼핑, 한경닷컴IT교육센터)이면 센터 없이 운영하는 것으로 봤습니다.</li>
+<li>지도 경계는 2013년 통계청 행정구역 기준이라 그 뒤 바뀐 구역은 반영되지 않았습니다. 청주시 청원구는 옛 청원군 자리에 표시했습니다.</li></ul></footer>
+</div><div id="tip" role="status"></div><div id="ptip" role="dialog" aria-label="교육장 정보"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script></body></html>
