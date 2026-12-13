@@ -4,24 +4,24 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="K-뉴딜 아카데미">
 <meta property="og:title" content="2026년 K-뉴딜 아카데미 뉴스모음">
-<meta property="og:description" content="2026년 9월 1일 이후 K-뉴딜 아카데미를 다룬 언론 보도를 매체와 반응별로 살펴보는 인터랙티브 분석 페이지">
+<meta property="og:description" content="K-뉴딜 아카데미를 다룬 언론 보도를 매체와 반응별로 살펴보는 인터랙티브 분석 페이지">
 <meta property="og:url" content="https://hkitcampus.github.io/26_knd/news.html">
 <meta property="og:image" content="https://hkitcampus.github.io/26_knd/knd_news.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026년 K-뉴딜 아카데미 뉴스모음">
-<meta name="twitter:description" content="2026년 9월 1일 이후 K-뉴딜 아카데미를 다룬 언론 보도를 매체와 반응별로 살펴보는 인터랙티브 분석 페이지">
+<meta name="twitter:description" content="K-뉴딜 아카데미를 다룬 언론 보도를 매체와 반응별로 살펴보는 인터랙티브 분석 페이지">
 <meta name="twitter:image" content="https://hkitcampus.github.io/26_knd/knd_news.jpg">
-<meta name="description" content="2026년 9월 1일 이후 K-뉴딜 아카데미를 다룬 언론 보도를 매체와 반응별로 살펴보는 인터랙티브 분석 페이지">
-<meta name="claude:search" content="2026년 9월 1일 이후 K-뉴딜 아카데미를 다룬 언론 보도를 긍정, 부정, 중립으로 나눠 살펴보는 인터랙티브 분석 페이지입니다. 매체군, 반응, 월, 검색어로 걸러 보거나 그래프의 막대를 눌러 해당 기사만 볼 수 있고, 기사 목록은 정렬하고 펼칠 수 있습니다. 그 밖의 매체는 탭으로 통계를 바꿔 봅니다.">
+<meta name="description" content="K-뉴딜 아카데미를 다룬 언론 보도를 매체와 반응별로 살펴보는 인터랙티브 분석 페이지">
+<meta name="claude:search" content="K-뉴딜 아카데미를 다룬 언론 보도를 긍정, 부정, 중립으로 나눠 살펴보는 인터랙티브 분석 페이지입니다. 매체군, 반응, 월, 판정자, 검수 여부, 검색어로 걸러 보거나 그래프의 막대를 눌러 해당 기사만 볼 수 있고, 기사 목록은 정렬하고 펼칠 수 있습니다. 마지막 업데이트 일시를 함께 보여 줍니다.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* layout: 결론 요약 → 한경 계열 → 지정 언론사 → 그 밖의 매체 통계 */
-:root{--bg:#F3F5F8;--card:#FFFFFF;--ink:#14213D;--mut:#5B6577;--line:#DCE1E9;--acc:#1F6F8B;--pos:#1E8E5A;--neg:#C8442B;--neu:#9AA3B2;--unk:#C9A227;--track:#E9EDF3;
+:root{--bg:#F3F5F8;--card:#FFFFFF;--ink:#14213D;--mut:#5B6577;--line:#DCE1E9;--acc:#1F6F8B;--pos:#1E8E5A;--neg:#C8442B;--neu:#9AA3B2;--unk:#C9A227;--pend:#B9C1CF;--track:#E9EDF3;
 --fb:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--fn:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1524;--card:#182036;--ink:#E8ECF4;--mut:#9AA5B8;--line:#2B3550;--acc:#5CB8D6;--pos:#4CC38A;--neg:#FF7A5C;--neu:#6B7690;--unk:#E3B341;--track:#232C45;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F1524;--card:#182036;--ink:#E8ECF4;--mut:#9AA5B8;--line:#2B3550;--acc:#5CB8D6;--pos:#4CC38A;--neg:#FF7A5C;--neu:#6B7690;--unk:#E3B341;--track:#232C45;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1524;--card:#182036;--ink:#E8ECF4;--mut:#9AA5B8;--line:#2B3550;--acc:#5CB8D6;--pos:#4CC38A;--neg:#FF7A5C;--neu:#6B7690;--unk:#E3B341;--pend:#46516E;--track:#232C45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1524;--card:#182036;--ink:#E8ECF4;--mut:#9AA5B8;--line:#2B3550;--acc:#5CB8D6;--pos:#4CC38A;--neg:#FF7A5C;--neu:#6B7690;--unk:#E3B341;--pend:#46516E;--track:#232C45;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:15px;line-height:1.6}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 56px;display:flex;flex-direction:column;gap:20px}
@@ -38,7 +38,7 @@ h3{font-size:15px;margin:22px 0 8px}h3 span{color:var(--mut);font-weight:400;fon
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media (max-width:820px){.grid{grid-template-columns:1fr}}
 ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}ul.pts li{max-width:75ch}
 .split{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--track);min-width:0}.split div{height:100%;min-width:3px}
-.pos{background:var(--pos)}.neg{background:var(--neg)}.neu{background:var(--neu)}.unk{background:var(--unk)}
+.pos{background:var(--pos)}.neg{background:var(--neg)}.neu{background:var(--neu)}.unk{background:var(--unk)}.pend{background:repeating-linear-gradient(135deg,var(--pend) 0 4px,var(--track) 4px 8px)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.legend b{font-family:var(--fn)}
 .row{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;padding:4px 0}.lab{font-size:13.5px;overflow-wrap:anywhere}
 .track{background:var(--track);border-radius:4px;height:14px}.bar{background:var(--acc);height:14px;border-radius:4px;min-width:3px}.bar.b2{background:var(--neu)}
@@ -47,7 +47,7 @@ ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}ul.
 th{background:var(--ink);color:var(--bg);text-align:left;padding:8px 10px;font-weight:600;white-space:nowrap}td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
 td.n{font-family:var(--fn);font-size:12.5px;white-space:nowrap}td small{display:block;color:var(--mut);font-size:12px;margin-top:2px}td a{text-decoration-color:var(--line);text-underline-offset:3px;font-weight:500}td a:hover{text-decoration-color:var(--acc)}
 .gl{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:6px;white-space:nowrap}
-.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;color:#fff;white-space:nowrap}.pill.neu{color:var(--ink)}.pill.unk{color:#1b1b1b}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;color:#fff;white-space:nowrap}.pill.neu{color:var(--ink)}.pill.unk{color:#1b1b1b}.pill.pend{color:var(--ink);background:var(--track);border:1px solid var(--pend)}
 .months{display:flex;gap:8px;align-items:flex-end;height:210px}.mcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
 .mbar{width:100%;max-width:60px;background:var(--acc);border-radius:5px 5px 0 0;min-height:2px}.mnum{font-family:var(--fn);font-weight:600;font-size:13px}.mlab{font-size:11.5px;color:var(--mut);border-top:1px solid var(--line);width:100%;text-align:center;padding-top:5px}
 .note{color:var(--mut);font-size:12.5px;margin:12px 0 0}footer{color:var(--mut);font-size:12.5px}
@@ -70,104 +70,123 @@ th{padding:0}.sb{all:unset;cursor:pointer;display:block;padding:8px 10px;font-we
 .wn{font-family:var(--fn);font-size:12px}.wl{font-size:10.5px;color:var(--mut);border-top:1px solid var(--line);width:100%;text-align:center;padding-top:4px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.hint{font-size:12.5px;color:var(--mut);margin:0 0 10px}
 .empty{padding:22px;text-align:center;color:var(--mut)}.loading{padding:40px;text-align:center;color:var(--mut)}.stat{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin-top:10px}.stat b{color:var(--ink);font-family:var(--fn)}
+.upd{display:inline-block;margin-top:12px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13.5px;color:var(--mut)}.upd b{font-family:var(--fn);color:var(--ink)}
+td small.df{color:var(--neg);font-weight:600}td .pill+small{margin-top:4px}.crow>span{width:52px}
 </style></head><body><div class="wrap">
-<header><div class="eyebrow" id="eb">구글 뉴스 검색 · 매일 자정 자동 수집</div>
+<header><div class="eyebrow" id="eb">구글 시트 연동</div>
 <h1>K-뉴딜 아카데미 언론 보도 분석</h1>
-<p id="lead">데이터를 불러오는 중입니다.</p><div class="stat" id="stat"></div></header>
+<p id="lead">데이터를 불러오는 중입니다.</p><div class="upd" id="upd">마지막 업데이트 확인 중</div><div class="stat" id="stat"></div></header>
 <div id="app" hidden>
 <section class="ctrl" aria-label="필터">
 <div class="crow"><span>매체군</span><div id="fg" class="crow"></div></div>
 <div class="crow"><span>반응</span><div id="fs" class="crow"></div><span style="width:auto;margin-left:10px">월</span><div id="fm" class="crow"></div></div>
-<div class="crow"><span>검색</span><input id="q" type="search" placeholder="제목, 매체, 기자 이름" aria-label="기사 검색"><output id="count"></output><button type="button" class="chip" id="reset">필터 초기화</button></div>
+<div class="crow"><span>판정자</span><div id="fj" class="crow"></div><span style="width:auto;margin-left:10px">확인</span><div id="fk" class="crow"></div></div>
+<div class="crow"><span>검색</span><input id="q" type="search" placeholder="제목, 매체, 기자, 요지, 기업 이름" aria-label="기사 검색"><output id="count"></output><button type="button" class="chip" id="reset">필터 초기화</button></div>
 </section>
 <section class="card"><h2>반응 분포</h2><p class="hint">막대의 색 구간을 누르면 그 반응만 봅니다.</p><div id="tone"></div><div id="summary" class="note" style="font-size:14px;color:var(--ink)"></div></section>
 <div class="grid">
-<section class="card"><h2>주간 추이</h2><p class="hint">주를 누르면 그 주 기사만 봅니다. 다시 누르면 해제됩니다.</p><div id="weeks" class="wk"></div></section>
-<section class="card"><h2>매체별 기사 수</h2><p class="hint">매체를 누르면 그 매체 기사만 봅니다.</p><div id="media"></div></section>
+<section class="card"><h2 id="trT">주간 추이</h2><p class="hint" id="trH">주를 누르면 그 주 기사만 봅니다. 다시 누르면 해제됩니다.</p><div id="weeks" class="wk"></div></section>
+<section class="card"><h2>매체별 기사 수</h2><p class="hint">매체를 누르면 그 매체 기사만 봅니다. 기사가 많은 12곳을 먼저 보여 줍니다.</p><div id="media"></div></section>
 </div>
-<section class="card"><h2>기사 목록 <span id="lcount" style="color:var(--mut);font-weight:400;font-size:14px"></span></h2><p class="hint">열 제목을 누르면 정렬됩니다. 제목을 누르면 원문이 열립니다.</p><div id="list"></div></section>
-<section class="card"><h2>읽을 때 참고할 점 <span style="color:var(--mut);font-weight:400;font-size:13px">2026-12-11 기준 분석 · 자동으로 바뀌지 않습니다</span></h2>
+<section class="card"><h2>기사 목록 <span id="lcount" style="color:var(--mut);font-weight:400;font-size:14px"></span></h2><p class="hint">열 제목을 누르면 정렬됩니다. 제목을 누르면 원문이 열립니다. 제목 아래에는 기사 요지와 판정 근거를 적었습니다.</p><div id="list"></div></section>
+<section class="card"><h2>읽을 때 참고할 점 <span style="color:var(--mut);font-weight:400;font-size:13px">2026-12-11 기준, 한경 계열·지정 언론사·머니투데이 계열 기사에 대한 분석 · 자동으로 바뀌지 않습니다</span></h2>
 <ul class="pts">
 <li><b>부정 기사의 논점은 네 가지입니다.</b> 성과 지표에 취업 여부가 없고 참여 기업의 채용 계획이 없다는 점, 올해 훈련 인원이 목표의 절반에 못 미쳤는데 예산은 5배로 늘린다는 점, 수료자 채용 장려금의 공정성 문제, 훈련 공급보다 채용 수요를 늘려야 한다는 점입니다.</li>
 <li><b>한국경제 계열</b>은 기업 주도 훈련이라는 취지는 받아들이되 실효성 검증을 요구합니다. 다산칼럼이 가장 비판적이고, 한경닷컴은 이 사업의 참여기업으로 자사 과정 소식도 싣고 있습니다.</li>
 <li><b>부정은 매일경제와 한국일보</b>에서 주로 나왔고, <b>긍정은 머니투데이</b>가 가장 많습니다. 머니투데이의 긍정 가운데 일부는 자사 운영 과정 소식입니다.</li>
 <li><b>머니투데이 계열</b>에서는 비판 기사가 확인되지 않았습니다. 뉴스1·뉴시스는 정부 발표와 기업 소식 전달이 대부분입니다.</li></ul></section>
-<section class="card"><h2>그 밖의 매체 통계</h2><p class="sub" id="osub"></p><div id="otone"></div>
+<section class="card"><h2>보도 유형과 참여기업</h2><p class="sub" id="osub"></p>
 <div class="tabs" id="otabs"></div><div id="obody"></div></section>
 </div>
-<footer>수집 방법: 매일 자정(한국 시간)에 구글 뉴스에서 "K뉴딜 아카데미", "K-뉴딜 아카데미" 등으로 2026-09-01 이후 기사를 검색해 새 기사만 더합니다. 자동으로 들어온 기사는 제목에 쓰인 낱말로 반응을 나누고 작성자는 '미확인'으로 둡니다. 본문을 읽지 않으므로 반응 분류가 틀릴 수 있습니다. 2026-12-11까지의 한국경제 계열·지정 언론사·머니투데이 계열 기사는 사람이 본문과 제목을 확인해 분류했습니다. '구글 검색' 표시가 있는 제목은 원문 주소를 확인하지 못해 해당 제목의 구글 뉴스 검색 결과로 이동합니다. 네이버 뉴스 검색은 접근이 차단되어 쓰지 못했습니다.</footer>
+<footer>수집과 판정: 기사 수집과 반응 판정은 Muse가 구글 시트에 기록합니다. 이 페이지는 매일 새벽 3시 이후(한국 시간) 시트를 읽어, 내용이 바뀐 날에만 갱신하고 바뀐 것이 없으면 그대로 둡니다. 위의 "마지막 업데이트"는 실제로 내용이 바뀐 마지막 시각입니다. '기존 판정'은 Muse가 아직 다시 판정하지 않아 2026-12-11까지 직접 확인한 결과를 임시로 보여 주는 기사이고, '판정 전'은 아직 아무도 판정하지 않은 기사입니다. '제목만 확인'은 본문을 읽지 못하고 판정한 기사라 틀릴 수 있습니다. '구글 검색' 표시가 있는 제목은 원문 주소를 확인하지 못해 해당 제목의 구글 뉴스 검색 결과로 이동합니다.</footer>
 </div>
 <script>
-const TONES=['긍정','부정','중립','미확인'], CL={'긍정':'pos','부정':'neg','중립':'neu','미확인':'unk'};
-const GL={h:'한경 계열',d:'지정 언론사',a:'머니투데이 계열'}, GROUPS=['전체','한경 계열','지정 언론사','머니투데이 계열'];
+const TONES=['긍정','부정','중립','미확인','판정 전'], CL={'긍정':'pos','부정':'neg','중립':'neu','미확인':'unk','판정 전':'pend'};
+const GL={h:'한경 계열',d:'지정 언론사',a:'머니투데이 계열',o:'그 밖의 매체'}, GROUPS=['전체','한경 계열','지정 언론사','머니투데이 계열','그 밖의 매체'];
+const JL={'Muse':'Muse 판정','사람':'사람 판정','기존':'기존 판정','':''}, JUDGES=['Muse','사람','기존'];
+const CHECKS=['검수 전','검수 완료','기존 판정과 다름','제목만 확인'];
+const CHK={'검수 전':i=>!i.lk,'검수 완료':i=>!!i.lk,'기존 판정과 다름':i=>!!i.p&&i.p!==i.s,'제목만 확인':i=>i.br==='N'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
 const gsearch=t=>'https://news.google.com/search?q='+encodeURIComponent(t.replace(/["']/g,'').replace('[단독] ',''))+'&hl=ko&gl=KR&ceid=KR%3Ako';
-const TYPES=[['비판·검증 보도',null],['대한상의 커리어 페어·박람회',/커리어\s?페어|박람회|채용설명회/],['정부 해명 자료',/^\((설명|해명|반박)\)|해명|설명자료|사실은 이렇습니다/],['현장 사례·성과 조명',/사례|인터뷰|르포|취업 성공|수료생/],['정부·당정 발표와 확대 계획',/고용노동부|노동부|장관|정부|당정|예산|국회|대통령|부총리|총리|국정|정책/],['참여기업 수료·개강·모집·행사 소식',/수료|개강|모집|입교|발대식|출범|개설|교육생|선발|협약|MOU|성료|개최|양성|육성|공모전|아카데미/],['단순 언급·기타',null]];
-const typeOf=i=>{if(TYPES[2][1].test(i.t))return TYPES[2][0];if(i.s==='부정')return TYPES[0][0];for(const[n,re]of TYPES)if(re&&re.test(i.t))return n;return'단순 언급·기타'};
+const TYPES=[['비판·검증 보도',null],['커리어 페어·박람회',/커리어\s?페어|박람회|채용설명회/],['정부 해명 자료',/^\((설명|해명|반박)\)|해명|설명자료|사실은 이렇습니다/],['현장 사례·성과 조명',/사례|인터뷰|르포|취업 성공|수료생/],['정부·당정 발표와 확대 계획',/고용노동부|노동부|장관|정부|당정|예산|국회|대통령|부총리|총리|국정|정책/],['참여기업 수료·개강·모집·행사 소식',/수료|개강|모집|입교|발대식|출범|개설|교육생|선발|협약|MOU|성료|개최|양성|육성|공모전|아카데미/],['단순 언급·기타',null]];
+const typeOf=i=>{if(i.y)return i.y;if(TYPES[2][1].test(i.t))return TYPES[2][0];if(i.s==='부정')return TYPES[0][0];for(const[n,re]of TYPES)if(re&&re.test(i.t))return n;return'단순 언급·기타'};
 const COMP=[['삼성',/삼성/],['SK하이닉스',/SK하이닉스|하이닉스/],['SK텔레콤',/SK텔레콤|SKT/],['SK AX',/SK ?AX/],['LG전자',/LG전자/],['LG화학',/LG화학/],['LG디스플레이',/LG디스플레이/],['KT',/(?<![A-Za-z])KT(?![A-Za-z])/],['현대자동차그룹',/현대차|현대자동차/],['HD현대',/HD현대/],['한화',/한화/],['포스코',/포스코/],['두산로보틱스',/두산로보틱스/],['셀트리온',/셀트리온/],['롯데',/롯데/],['신세계',/신세계/],['CJ ENM',/CJ ?ENM/],['CJ올리브네트웍스',/올리브네트웍스/],['하이브',/하이브/],['SM',/(?<![A-Za-z])SM(?![A-Za-z])|에스엠/],['NC AI',/NC ?AI|엔씨/],['MBN',/MBN/],['한경닷컴',/한경닷컴|한국경제신문/],['머니투데이',/머니투데이/],['웅진씽크빅',/웅진/],['아난티',/아난티/],['매일유업',/매일유업/],['현대홈쇼핑',/현대홈쇼핑/],['KB국민은행',/KB|국민은행/],['신한금융',/신한/],['하나은행',/하나은행|하나금융/],['우리금융',/우리금융|우리은행/],['인텔',/인텔/],['어도비',/어도비/],['마이크로소프트',/마이크로소프트|(?<![A-Za-z])MS(?![A-Za-z])/],['오라클',/오라클/],['전력거래소',/전력거래소/],['정림건축',/정림건축/],['화천기공',/화천기공/],['현대건설',/현대건설/],['대한상의',/대한상의|대한상공회의소/],['한국생산성본부',/생산성본부|KPC/]];
-let ALL=[],IT=[],OTH=[],START,LAST,NW,MONTHS=[];
-const st={g:'전체',s:new Set(),m:new Set(),q:'',wk:null,media:null,sort:['d',-1],open:false};
-const day=s=>Math.round((new Date(s)-START)/864e5), wkOf=s=>Math.min(NW-1,Math.max(0,Math.floor(day(s)/7)));
-const wkLabel=i=>{const d=new Date(START.getTime()+i*7*864e5);return (d.getMonth()+1)+'/'+d.getDate()+'~'};
+const compsOf=i=>i.c&&i.c.length?i.c:COMP.filter(([,re])=>re.test(i.t)).map(x=>x[0]);
+let ALL=[],IT=[],START,FIRST,LAST,NB,BMODE='w',BK=[],MONTHS=[];
+const st={g:'전체',s:new Set(),m:new Set(),j:new Set(),k:new Set(),q:'',wk:null,media:null,sort:['d',-1],open:false,mopen:false};
+const day=s=>Math.round((new Date(s)-START)/864e5);
+const bkOf=s=>BMODE==='m'?BK.indexOf(s.slice(0,7)):Math.min(NB-1,Math.max(0,Math.floor(day(s)/7)));
 const monLabel=m=>+m.slice(5)+'월';
+const bkLabel=i=>{if(BMODE==='m')return monLabel(BK[i]);const d=new Date(START.getTime()+i*7*864e5);return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+'~'};
 const inGroup=(it,g)=>g==='전체'||(g==='머니투데이 계열'?(it.g==='a'||it.m==='머니투데이'):GL[it.g]===g);
 function match(it,skip){
   if(!inGroup(it,st.g))return false;
   if(skip!=='s'&&st.s.size&&!st.s.has(it.s))return false;
   if(st.m.size&&!st.m.has(it.d.slice(0,7)))return false;
-  if(skip!=='wk'&&st.wk!==null&&wkOf(it.d)!==st.wk)return false;
+  if(st.j.size&&!st.j.has(it.j))return false;
+  for(const k of st.k)if(!CHK[k](it))return false;
+  if(skip!=='wk'&&st.wk!==null&&bkOf(it.d)!==st.wk)return false;
   if(skip!=='media'&&st.media&&it.m!==st.media)return false;
-  if(st.q){const q=st.q.toLowerCase();if(!(it.t+' '+it.m+' '+it.r).toLowerCase().includes(q))return false;}
+  if(st.q){const q=st.q.toLowerCase();if(!(it.t+' '+it.m+' '+it.r+' '+(it.sm||'')+' '+(it.c||[]).join(' ')).toLowerCase().includes(q))return false;}
   return true;}
 const cnt=a=>{const c={};TONES.forEach(t=>c[t]=0);a.forEach(i=>c[i.s]=(c[i.s]||0)+1);return c};
 function chips(el,vals,isOn,onClick,lab,dot){el.innerHTML=vals.map(v=>`<button type="button" class="chip" aria-pressed="${isOn(v)}" data-v="${v}">${dot?`<i class="${CL[v]}"></i>`:''}${lab?lab(v):v}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{onClick(b.dataset.v);render()});}
+const tog=(set,v)=>set.has(v)?set.delete(v):set.add(v);
 function stack(c,tot,cls){return TONES.filter(t=>c[t]).map(t=>`<div class="${CL[t]} ${cls||''}" data-t="${t}" title="${t} ${c[t]}건" style="width:${c[t]/tot*100}%"></div>`).join('')}
-const legend=(c,tot)=>`<div class="legend">${TONES.filter(t=>c[t]||t!=='미확인').map(t=>`<span><i class="${CL[t]}"></i>${t} <b>${c[t]}</b> (${Math.round(c[t]/tot*100)}%)</span>`).join('')}</div>`;
+const legend=(c,tot)=>`<div class="legend">${TONES.filter((t,n)=>c[t]||n<3).map(t=>`<span><i class="${CL[t]}"></i>${t} <b>${c[t]}</b> (${Math.round(c[t]/tot*100)}%)</span>`).join('')}</div>`;
 function render(){
   chips($('fg'),GROUPS,v=>st.g===v,v=>{st.g=v;st.media=null});
-  chips($('fs'),TONES,v=>st.s.has(v),v=>st.s.has(v)?st.s.delete(v):st.s.add(v),null,true);
-  chips($('fm'),MONTHS,v=>st.m.has(v),v=>st.m.has(v)?st.m.delete(v):st.m.add(v),monLabel);
+  chips($('fs'),TONES,v=>st.s.has(v),v=>tog(st.s,v),null,true);
+  chips($('fm'),MONTHS,v=>st.m.has(v),v=>tog(st.m,v),monLabel);
+  chips($('fj'),JUDGES,v=>st.j.has(v),v=>tog(st.j,v),v=>JL[v]);
+  chips($('fk'),CHECKS,v=>st.k.has(v),v=>tog(st.k,v));
   const F=IT.filter(i=>match(i)); $('count').textContent=F.length+'건 / '+IT.length+'건';
   const A=IT.filter(i=>match(i,'s')), ca=cnt(A), tot=A.length||1;
   $('tone').innerHTML=`<div class="split" style="height:26px">${stack(ca,tot,'seg')}</div>`+legend(ca,tot);
   $('tone').querySelectorAll('.seg').forEach(s=>s.onclick=()=>{const t=s.dataset.t;if(st.s.size===1&&st.s.has(t))st.s.clear();else{st.s.clear();st.s.add(t)}render()});
-  const cf=cnt(F); $('summary').textContent=F.length?`현재 조건의 기사 ${F.length}건 가운데 긍정 ${cf['긍정']}건, 부정 ${cf['부정']}건, 중립 ${cf['중립']}건`+(cf['미확인']?`, 미확인 ${cf['미확인']}건`:'')+'입니다.':'조건에 맞는 기사가 없습니다.';
-  const W=IT.filter(i=>match(i,'wk')), wk=[...Array(NW)].map(()=>[]); W.forEach(i=>wk[wkOf(i.d)].push(i)); const wm=Math.max(1,...wk.map(a=>a.length));
-  $('weeks').innerHTML=wk.map((a,i)=>{const c=cnt(a);return `<button type="button" class="wcol ${st.wk===i?'on':st.wk!==null?'dim':''}" data-i="${i}" aria-pressed="${st.wk===i}" aria-label="${wkLabel(i)} 주 ${a.length}건"><span class="wn">${a.length}</span><span class="wstack" style="height:${a.length/wm*140}px">${TONES.filter(t=>c[t]).map(t=>`<div class="${CL[t]}" style="height:${c[t]/a.length*100}%"></div>`).join('')}</span><span class="wl">${wkLabel(i)}</span></button>`}).join('');
+  const cf=cnt(F); $('summary').textContent=F.length?`현재 조건의 기사 ${F.length}건 가운데 긍정 ${cf['긍정']}건, 부정 ${cf['부정']}건, 중립 ${cf['중립']}건`+(cf['미확인']?`, 미확인 ${cf['미확인']}건`:'')+(cf['판정 전']?`, 판정 전 ${cf['판정 전']}건`:'')+'입니다.':'조건에 맞는 기사가 없습니다.';
+  const W=IT.filter(i=>match(i,'wk')), wk=[...Array(NB)].map(()=>[]); W.forEach(i=>{const b=bkOf(i.d);if(b>=0)wk[b].push(i)}); const wm=Math.max(1,...wk.map(a=>a.length));
+  $('weeks').innerHTML=wk.map((a,i)=>{const c=cnt(a);return `<button type="button" class="wcol ${st.wk===i?'on':st.wk!==null?'dim':''}" data-i="${i}" aria-pressed="${st.wk===i}" aria-label="${bkLabel(i)} ${a.length}건"><span class="wn">${a.length}</span><span class="wstack" style="height:${a.length/wm*140}px">${TONES.filter(t=>c[t]).map(t=>`<div class="${CL[t]}" style="height:${c[t]/a.length*100}%"></div>`).join('')}</span><span class="wl">${bkLabel(i)}</span></button>`}).join('');
   $('weeks').querySelectorAll('.wcol').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;st.wk=st.wk===i?null:i;render()});
-  const M=IT.filter(i=>match(i,'media')), mm={}; M.forEach(i=>(mm[i.m]=mm[i.m]||[]).push(i)); const ml=Object.entries(mm).sort((a,b)=>b[1].length-a[1].length), mx=Math.max(1,...ml.map(e=>e[1].length));
-  $('media').innerHTML=ml.length?ml.map(([k,a])=>{const c=cnt(a);return `<div class="row clk ${st.media===k?'on':''}" data-m="${esc(k)}" role="button" tabindex="0" aria-pressed="${st.media===k}"><div class="lab">${esc(k)}</div><div><div class="split" style="width:${a.length/mx*100}%">${stack(c,a.length)}</div></div><div class="val"><b>${a.length}</b>건 <span>긍 ${c['긍정']}·부 ${c['부정']}</span></div></div>`}).join(''):'<div class="empty">해당 기사가 없습니다.</div>';
+  const M=IT.filter(i=>match(i,'media')), mm={}; M.forEach(i=>(mm[i.m]=mm[i.m]||[]).push(i)); const ml=Object.entries(mm).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'ko')), mx=Math.max(1,...ml.map(e=>e[1].length));
+  let mshow=st.mopen?ml:ml.slice(0,12); if(st.media&&!mshow.some(e=>e[0]===st.media))mshow=mshow.concat(ml.filter(e=>e[0]===st.media));
+  $('media').innerHTML=ml.length?mshow.map(([k,a])=>{const c=cnt(a);return `<div class="row clk ${st.media===k?'on':''}" data-m="${esc(k)}" role="button" tabindex="0" aria-pressed="${st.media===k}"><div class="lab">${esc(k)}</div><div><div class="split" style="width:${a.length/mx*100}%">${stack(c,a.length)}</div></div><div class="val"><b>${a.length}</b>건 <span>긍 ${c['긍정']}·부 ${c['부정']}</span></div></div>`}).join('')+(ml.length>12?`<button type="button" class="tg" id="mtg">${st.mopen?'접기':'매체 모두 보기 ('+ml.length+'개)'}</button>`:''):'<div class="empty">해당 기사가 없습니다.</div>';
   $('media').querySelectorAll('.clk').forEach(r=>{const go=()=>{st.media=st.media===r.dataset.m?null:r.dataset.m;render()};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  if($('mtg'))$('mtg').onclick=()=>{st.mopen=!st.mopen;render()};
   const [k,dir]=st.sort, key=i=>k==='s'?TONES.indexOf(i.s):i[k]; const S=[...F].sort((a,b)=>{const x=key(a),y=key(b);return (typeof x==='number'?x-y:String(x).localeCompare(String(y),'ko'))*dir||b.d.localeCompare(a.d)});
   const cols=[['d','날짜'],['m','매체'],['t','제목'],['r','작성자'],['s','반응']], lim=st.open?S.length:5, show=S.slice(0,lim);
   $('lcount').textContent=F.length+'건';
-  $('list').innerHTML=S.length?`<div class="tw"><table><thead><tr>${cols.map(([c,h])=>`<th><button type="button" class="sb" data-c="${c}" ${k===c?`data-d="${dir}"`:''}>${h}<i></i></button></th>`).join('')}</tr></thead><tbody>${show.map(i=>`<tr><td class="n">${i.d}</td><td>${esc(i.m)}</td><td><a href="${esc(i.u||gsearch(i.t))}" target="_blank" rel="noopener">${esc(i.t)}</a>${i.u?'':'<span class="gl">구글 검색</span>'}<small>${esc(i.n||'')}</small></td><td>${esc(i.r)}</td><td><span class="pill ${CL[i.s]}">${i.s}</span></td></tr>`).join('')}</tbody></table></div>`+(S.length>=6?`<button type="button" class="tg" id="tg">${st.open?'접기':'펼치기 (전체 '+S.length+'건)'}</button>`:''):'<div class="empty">조건에 맞는 기사가 없습니다. 필터를 줄여 보세요.</div>';
+  const sub=i=>{const a=[];if(i.sm)a.push(esc(i.sm));const b=[];if(i.rs)b.push('근거: '+esc(i.rs));if(i.br==='N')b.push('제목만 확인');if(i.n)b.push(esc(i.n));if(b.length)a.push(b.join(' · '));return a.map(x=>`<small>${x}</small>`).join('')};
+  const who=i=>{const a=[];if(JL[i.j])a.push(JL[i.j]);if(i.lk)a.push('검수 완료');let h=a.length?`<small>${a.join(' · ')}</small>`:'';if(i.p&&i.p!==i.s)h+=`<small class="df" title="${esc(i.pr||'')}">기존 판정: ${esc(i.p)}</small>`;return h};
+  $('list').innerHTML=S.length?`<div class="tw"><table><thead><tr>${cols.map(([c,h])=>`<th><button type="button" class="sb" data-c="${c}" ${k===c?`data-d="${dir}"`:''}>${h}<i></i></button></th>`).join('')}</tr></thead><tbody>${show.map(i=>`<tr><td class="n">${i.d}</td><td>${esc(i.m)}<small>${GL[i.g]}</small></td><td><a href="${esc(i.u||gsearch(i.t))}" target="_blank" rel="noopener">${esc(i.t)}</a>${i.u?'':'<span class="gl">구글 검색</span>'}${i.y?`<span class="gl">${esc(i.y)}</span>`:''}${sub(i)}</td><td>${esc(i.r)}</td><td><span class="pill ${CL[i.s]}">${i.s}</span>${who(i)}</td></tr>`).join('')}</tbody></table></div>`+(S.length>=6?`<button type="button" class="tg" id="tg">${st.open?'접기':'펼치기 (전체 '+S.length+'건)'}</button>`:''):'<div class="empty">조건에 맞는 기사가 없습니다. 필터를 줄여 보세요.</div>';
   $('list').querySelectorAll('.sb').forEach(b=>b.onclick=()=>{const c=b.dataset.c;st.sort=[c,st.sort[0]===c?-st.sort[1]:(c==='d'?-1:1)];render()});
   if($('tg'))$('tg').onclick=()=>{st.open=!st.open;render()};
+  renderO(F);
 }
 let ot=0;
-function renderO(){
-  const n=OTH.length;$('osub').textContent=n?`위 매체를 뺀 ${new Set(OTH.map(i=>i.m)).size}개 매체의 ${n}건입니다. 자동 수집한 기사를 제목 기준으로 분류했고 기사 목록은 만들지 않았습니다.`:'아직 자동 수집된 그 밖의 매체 기사가 없습니다. 첫 수집이 끝나면 채워집니다.';
-  if(!n){$('otone').innerHTML='';$('otabs').innerHTML='';$('obody').innerHTML='';return}
-  const c=cnt(OTH);$('otone').innerHTML=`<div class="split">${stack(c,n)}</div>`+legend(c,n);
-  const tally=(f)=>{const m={};OTH.forEach(i=>{for(const k of f(i))m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
-  const wk=[...Array(NW)].map((_,i)=>[wkLabel(i),0]);OTH.forEach(i=>wk[wkOf(i.d)][1]++);
-  const OT=[['보도 유형',tally(i=>[typeOf(i)]),''],['주간 기사 수',wk,''],['참여기업·기관',tally(i=>COMP.filter(([,re])=>re.test(i.t)).map(x=>x[0])).slice(0,12),'b2'],['기사 많은 매체',tally(i=>[i.m]).slice(0,10),'b2']];
-  $('otabs').innerHTML=OT.map((t,i)=>`<button type="button" class="chip" aria-pressed="${ot===i}" data-i="${i}">${t[0]}</button>`).join('');$('otabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ot=+b.dataset.i;renderO()});
+function renderO(F){
+  const n=F.length;$('osub').textContent=n?`현재 조건에 맞는 기사 ${n}건을 보도 유형과 참여기업·기관별로 셉니다. 시트에 적힌 값이 있으면 그 값을 쓰고, 없으면 제목에 쓰인 낱말로 추정합니다.`:'조건에 맞는 기사가 없습니다.';
+  if(!n){$('otabs').innerHTML='';$('obody').innerHTML='';return}
+  const tally=(f)=>{const m={};F.forEach(i=>{for(const k of f(i))m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const OT=[['보도 유형',tally(i=>[typeOf(i)]),''],['참여기업·기관',tally(compsOf).slice(0,15),'b2']];
+  $('otabs').innerHTML=OT.map((t,i)=>`<button type="button" class="chip" aria-pressed="${ot===i}" data-i="${i}">${t[0]}</button>`).join('');$('otabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ot=+b.dataset.i;renderO(F)});
   const rows=OT[ot][1],cl=OT[ot][2],mx=Math.max(1,...rows.map(r=>r[1]));
-  $('obody').innerHTML=rows.length?rows.map(([k,v])=>`<div class="row"><div class="lab">${esc(k)}</div><div class="track"><div class="bar ${cl}" style="width:${v/mx*100}%"></div></div><div class="val"><b>${v}</b>건</div></div>`).join('')+(ot===2?'<p class="note">제목에 이름이 나온 기업·기관만 셉니다. 한 기사에 여러 곳이 나오면 각각 셉니다.</p>':''):'<div class="empty">해당 기사가 없습니다.</div>';
+  $('obody').innerHTML=rows.length?rows.map(([k,v])=>`<div class="row"><div class="lab">${esc(k)}</div><div class="track"><div class="bar ${cl}" style="width:${v/mx*100}%"></div></div><div class="val"><b>${v}</b>건</div></div>`).join('')+(ot===1?'<p class="note">많이 나온 15곳까지 보여 줍니다. 한 기사에 여러 곳이 나오면 각각 셉니다.</p>':''):'<div class="empty">해당 기사가 없습니다.</div>';
 }
 $('q').addEventListener('input',e=>{st.q=e.target.value.trim();render()});
-$('reset').onclick=()=>{st.g='전체';st.s.clear();st.m.clear();st.q='';st.wk=null;st.media=null;st.open=false;st.sort=['d',-1];$('q').value='';render()};
+$('reset').onclick=()=>{st.g='전체';st.s.clear();st.m.clear();st.j.clear();st.k.clear();st.q='';st.wk=null;st.media=null;st.open=false;st.mopen=false;st.sort=['d',-1];$('q').value='';render()};
 fetch('data/news.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(D=>{
-  ALL=D.items||[];IT=ALL.filter(i=>i.g!=='o');OTH=ALL.filter(i=>i.g==='o');
-  START=new Date(D.start||'2026-09-01');LAST=ALL.reduce((m,i)=>i.d>m?i.d:m,D.start||'2026-09-01');NW=Math.max(1,Math.floor(day(LAST)/7)+1);
+  ALL=D.items||[];IT=ALL;if(!ALL.length)throw new Error('기사 없음');
+  FIRST=ALL.reduce((m,i)=>i.d<m?i.d:m,ALL[0].d);LAST=ALL.reduce((m,i)=>i.d>m?i.d:m,ALL[0].d);START=new Date(FIRST);
   MONTHS=[...new Set(ALL.map(i=>i.d.slice(0,7)))].sort();
-  const auto=ALL.filter(i=>i.src==='auto').length;
-  $('eb').textContent=`구글 뉴스 검색 · ${D.start} ~ ${LAST} · 마지막 수집 ${D.updated||'-'}`;
-  $('lead').textContent=`한국경제 계열, 지정 언론사, 머니투데이 계열 매체의 기사 ${IT.length}건을 조건별로 걸러 볼 수 있습니다. 아래 필터를 고르거나 그래프의 막대를 누르면 그래프와 기사 목록이 함께 바뀝니다. 그 밖의 매체 ${OTH.length}건은 맨 아래에 통계로 정리했습니다. 기사는 매일 자정에 자동으로 더해집니다.`;
-  $('stat').innerHTML=`<span>전체 <b>${ALL.length}</b>건</span><span>직접 확인한 기사 <b>${ALL.length-auto}</b>건</span><span>자동 수집 기사 <b>${auto}</b>건</span><span>마지막 수집에서 새로 더한 기사 <b>${D.last_run_added??0}</b>건</span>`;
-  $('app').hidden=false;render();renderO();
+  const nw=Math.floor(day(LAST)/7)+1;
+  if(nw>20){BMODE='m';let[y,m]=FIRST.split('-').map(Number);const end=LAST.slice(0,7);for(;;){const k=y+'-'+String(m).padStart(2,'0');BK.push(k);if(k>=end)break;if(++m>12){m=1;y++}}NB=BK.length;$('trT').textContent='월별 추이';$('trH').textContent='월을 누르면 그 달 기사만 봅니다. 다시 누르면 해제됩니다.'}else NB=Math.max(1,nw);
+  const nj=j=>ALL.filter(i=>i.j===j).length, pend=ALL.filter(i=>i.s==='판정 전').length, lk=ALL.filter(i=>i.lk).length, df=ALL.filter(i=>i.p&&i.p!==i.s).length;
+  $('eb').textContent=`구글 시트 연동 · 기사 게시일 ${FIRST} ~ ${LAST}`;
+  $('upd').innerHTML=`마지막 업데이트 <b>${esc(D.updated||'-')}</b> (한국 시간)`;
+  $('lead').textContent=`K-뉴딜 아카데미를 다룬 기사 ${ALL.length}건을 매체군, 반응, 판정자별로 걸러 볼 수 있습니다. 아래 필터를 고르거나 그래프의 막대를 누르면 그래프와 기사 목록이 함께 바뀝니다. 수집과 판정 결과가 바뀐 날에만 매일 새벽 3시 이후에 갱신됩니다.`;
+  $('stat').innerHTML=`<span>전체 <b>${ALL.length}</b>건</span><span>Muse 판정 <b>${nj('Muse')}</b>건</span>`+(nj('사람')?`<span>사람 판정 <b>${nj('사람')}</b>건</span>`:'')+`<span>기존 판정(재판정 대기) <b>${nj('기존')}</b>건</span><span>판정 전 <b>${pend}</b>건</span><span>검수 완료 <b>${lk}</b>건</span>`+(df?`<span>기존 판정과 달라진 기사 <b>${df}</b>건</span>`:'')+`<span>마지막 업데이트에서 새 기사 <b>${D.added??0}</b>건 · 바뀐 기사 <b>${D.changed??0}</b>건</span>`;
+  $('app').hidden=false;render();
 }).catch(e=>{$('lead').textContent='뉴스 데이터를 불러오지 못했습니다. 잠시 뒤 새로 고쳐 보세요. ('+e.message+')'});
 </script></body></html>
